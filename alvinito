@@ -1,0 +1,71 @@
+import java.util.Scanner;
+import java.time.LocalDate;
+public class projeek {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+	    Scanner input =new Scanner(System.in);
+	    
+	    LocalDate tanggalPinjam=LocalDate.now();
+	    
+	    String nama;
+	    do {
+	    	System.out.print("Masukkan Nama Peminjam:");
+	    	nama=input.nextLine();
+	    	}while (!nama.matches("[a-zA-Z]+"));
+	    
+	    System.out.print("Masukkan Judul Buku:");
+	    String judulBuku=input.nextLine();
+	    
+	    int lamaPinjam;
+	    do {
+	    	System.out.print("masukkan Lama Pinjam(hari):");
+	    	while (!input.hasNextInt()) {
+	    	input.next();	
+	    	}
+	    	lamaPinjam=input.nextInt();
+	    }while (lamaPinjam<=0);
+	    
+	    LocalDate tanggalKembali=tanggalPinjam.plusDays(lamaPinjam);
+	    
+	    System.out.print("\nMemproses Data Peminjaman...");
+	    for (int i=1;i<=3;i++) {
+	    	System.out.print("Loading"+i);
+	    }
+	    	
+	    System.out.println("\n===DATA PEMINJAMAN===");
+	    System.out.println("Nama   :"+nama);
+	    System.out.println("Judul Buku"+judulBuku);
+	    System.out.println("Tanggal Pinjam"+tanggalPinjam);
+	    System.out.println("Tanggal Kembali"+tanggalKembali);
+	    
+	    if(lamaPinjam <=7) {
+	    	System.out.println("Status :Tidak ada denda");
+	    }else {
+	    	System.out.println("Status  :Ada denda");
+	    }
+	    
+	    System.out.println("\nJenis Peminjam:");
+	    System.out.println("1.Mahasiswa");
+	    System.out.println("2.Umum");
+	    System.out.println("(1/2:):");
+	    int jenis=input.nextInt();
+	    
+	    switch(jenis) {
+	    case 1:
+	    	System.out.println("Peminjam Adalah Mahasiswa");
+	    	break;
+	    case 2:
+	    	System.out.println("Peminjam Adalah Umum");
+	    	break;
+	    	default:
+	    	System.out.println("Jenis Tidak Valid");
+	    }
+	    
+	    System.out.println("\n===PERINGATAN===");
+	    System.out.println("Denda keterlambatan pengembalian Rp10.000 Per hari");
+	    
+	    input.close();
+	}
+	
+}
